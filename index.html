@@ -1566,8 +1566,11 @@
               <button id="btnExportCsvSettings" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold cursor-pointer">
                 <i data-lucide="table" class="w-4 h-4"></i> Xuất Excel CSV
               </button>
-              <button id="btnResetAllData" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 text-xs sm:text-sm font-semibold cursor-pointer">
-                <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Khôi phục mặc định
+              <button id="btnResetAllData" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 text-xs sm:text-sm font-semibold cursor-pointer">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Khôi phục dữ liệu mẫu
+              </button>
+              <button id="btnWipeAllSampleData" class="sm:col-span-2 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 text-xs sm:text-sm font-semibold cursor-pointer">
+                <i data-lucide="eraser" class="w-4 h-4"></i> Làm sạch toàn bộ dữ liệu mẫu (giữ nguyên tài khoản Admin)
               </button>
             </div>
           </div>
@@ -2144,8 +2147,12 @@
       }
 
       function openConfirm(title, msg, cb) {
+        if (typeof msg === 'function') {
+          cb = msg;
+          msg = 'Hành động này không thể hoàn tác. Bạn có chắc muốn tiếp tục không?';
+        }
         document.getElementById('confirmTitle').textContent = title;
-        document.getElementById('confirmMessage').textContent = msg;
+        document.getElementById('confirmMessage').textContent = msg || '';
         confirmCb = cb;
         const m = document.getElementById('confirmModal');
         m.classList.remove('hidden');
@@ -4707,7 +4714,7 @@
         });
         document.getElementById('btnJournalDelete').addEventListener('click', () => {
           if (state.journalEntries.length <= 1) { toast('Cần giữ lại ít nhất 1 mục ghi chú!', 'info'); return; }
-          openConfirm('Xóa bài viết này khỏi Nhật ký & Blog?', () => {
+          openConfirm('Xóa bài viết?', 'Bạn có chắc muốn xóa bài viết này khỏi Nhật ký, ghi chú & blog không?', () => {
             state.journalEntries = state.journalEntries.filter(x => x.id !== activeJournalId);
             activeJournalId = state.journalEntries[0].id;
             saveState(); renderJournal(); updateSidebarUserUI();
@@ -4820,7 +4827,7 @@
             if (u) { u.active = u.active === false; addAuditLog(`${u.active ? 'Mở khóa' : 'Khóa'} tài khoản ${u.name}`); saveState(); renderAdminPanel(); }
           } else if (act === 'delete-user') {
             const u = state.auth.users.find(x => x.id === el.dataset.uid);
-            if (u) openConfirm(`Xóa tài khoản ${u.name}?`, () => {
+            if (u) openConfirm('Xóa tài khoản thành viên?', `Bạn có chắc muốn xóa tài khoản ${u.name} khỏi hệ thống không?`, () => {
               state.auth.users = state.auth.users.filter(x => x.id !== u.id);
               addAuditLog(`Xóa tài khoản ${u.name}`); saveState(); renderAdminPanel();
             });
@@ -5329,15 +5336,65 @@
         });
 
         document.getElementById('btnFinResetClean').addEventListener('click', () => {
-          openConfirm('Làm sạch toàn bộ dữ liệu mẫu tài chính (đưa về 0 giao dịch và 0 đ để bạn tự nhập từ đầu)?', () => {
-            state.finance.transactions = [];
-            state.finance.wallets.forEach(w => w.balance = 0);
-            state.finance.goals = [];
-            state.finance.debts = [];
-            state.finance.investments = [];
-            saveState(); renderFinance(); toast('Đã làm sạch dữ liệu tài chính về 0!', 'info');
-          });
+          openConfirm(
+            'Làm sạch dữ liệu mẫu tài chính?',
+            'Toàn bộ giao dịch, định kỳ, mục tiêu, khoản nợ, đầu tư sẽ được xóa sạch và số dư các ví sẽ về 0 đ để bạn nhập mới hoàn toàn.',
+            () => {
+              state.finance.transactions = [];
+              state.finance.wallets.forEach(w => { w.balance = 0; });
+              state.finance.recurring = [];
+              state.finance.goals = [];
+              state.finance.debts = [];
+              state.finance.investments = [];
+              addAuditLog('Làm sạch toàn bộ dữ liệu mẫu tài chính về 0');
+              saveState();
+              renderFinance();
+              renderFinanceCharts();
+              lucide.createIcons();
+              toast('Đã làm sạch toàn bộ dữ liệu tài chính về 0 đ!', 'success');
+            }
+          );
         });
+        const btnWipeAll = document.getElementById('btnWipeAllSampleData');
+        if (btnWipeAll) {
+          btnWipeAll.addEventListener('click', () => {
+            openConfirm(
+              'Làm sạch toàn bộ dữ liệu mẫu hệ thống?',
+              'Xóa sạch công việc mẫu, lịch ngày/tuần mẫu, nhật ký mẫu và tài chính mẫu để bạn bắt đầu từ trang trắng. Tài khoản Admin, danh mục, thói quen và cấu hình đồng bộ vẫn được giữ nguyên.',
+              () => {
+                state.tasks = [];
+                state.extraEvents = [];
+                state.dailyPlans = {};
+                state.weeklyPlans = {};
+                state.archivedWeeks = [];
+                state.monthlyGoals = state.monthlyGoals.map(g => ({ ...g, progress: 0 }));
+                state.journalEntries = [{
+                  id: 'jn-' + Date.now(),
+                  type: 'note',
+                  title: 'Ghi chú đầu tiên',
+                  content: '',
+                  mood: 'Tập trung',
+                  status: 'Bản nháp',
+                  tags: [],
+                  pinned: false,
+                  createdAt: TODAY_STR,
+                  updatedAt: TODAY_STR
+                }];
+                activeJournalId = state.journalEntries[0].id;
+                state.finance.transactions = [];
+                state.finance.wallets.forEach(w => { w.balance = 0; });
+                state.finance.recurring = [];
+                state.finance.goals = [];
+                state.finance.debts = [];
+                state.finance.investments = [];
+                addAuditLog('Làm sạch toàn bộ dữ liệu mẫu hệ thống');
+                saveState();
+                renderAll();
+                toast('Đã làm sạch toàn bộ dữ liệu mẫu thành công!', 'success');
+              }
+            );
+          });
+        }
 
         document.body.addEventListener('click', e => {
           const el = e.target.closest('[data-action]');
