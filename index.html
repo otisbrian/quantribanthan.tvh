@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="WorkStudy OS" />
+  <meta name="apple-mobile-web-app-title" content="TVH planner" />
   <meta name="theme-color" content="#6F42C1" />
-  <title>Work & Study Hub Cá Nhân - Hoàng (Azia Edition)</title>
+  <title>TVH planner - Quản trị công việc, học tập và tài chính</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -194,17 +194,64 @@
       box-shadow: 0 3px 10px rgba(111, 66, 193, 0.25);
     }
     @media (max-width: 639px) {
+      html, body {
+        width: 100%;
+        max-width: 100vw;
+        overflow-x: hidden !important;
+      }
+      #appShell, #appShell > div, main, .tab-panel, section {
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+      }
       header .max-w-\[1440px\] {
-        padding-left: 0.75rem;
-        padding-right: 0.75rem;
+        padding-left: 0.65rem;
+        padding-right: 0.65rem;
+        gap: 0.5rem;
       }
       main {
-        padding-left: 0.75rem !important;
-        padding-right: 0.75rem !important;
-        padding-top: 0.85rem !important;
+        padding-left: 0.65rem !important;
+        padding-right: 0.65rem !important;
+        padding-top: 0.75rem !important;
+      }
+      .rounded-2xl {
+        max-width: 100% !important;
       }
       .rounded-2xl.p-5 {
-        padding: 0.95rem !important;
+        padding: 0.85rem !important;
+      }
+      .rounded-2xl.p-4 {
+        padding: 0.75rem !important;
+      }
+      input, select, textarea {
+        max-width: 100% !important;
+        min-width: 0 !important;
+        font-size: 13px !important;
+      }
+      button {
+        max-width: 100%;
+        white-space: normal;
+        word-break: break-word;
+      }
+      .fin-sub-btn {
+        white-space: nowrap !important;
+      }
+      .kpi-value-fluid {
+        font-size: clamp(0.92rem, 3.9vw, 1.2rem) !important;
+        word-break: break-word !important;
+        overflow-wrap: anywhere !important;
+      }
+      h1, h2, h3, h4, p, span, div, label, td, th, a {
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+      }
+      #calendarGrid > div {
+        min-height: 54px !important;
+        padding: 0.25rem !important;
+        font-size: 10px !important;
+      }
+      #appBrandTitle {
+        font-size: 0.98rem !important;
+        white-space: normal !important;
       }
     }
     @media print {
@@ -220,12 +267,15 @@
     <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
       <div class="bg-gradient-to-r from-[#6F42C1] via-[#007BFF] to-[#00CCCC] p-5 text-white">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur flex items-center justify-center shrink-0">
-            <i data-lucide="shield-check" class="w-5 h-5"></i>
+<div class="w-10 h-10 rounded-xl bg-[#DA251D] flex items-center justify-center shadow-md shrink-0 border border-yellow-300/40" aria-label="Logo TVH planner">
+            <svg viewBox="0 0 64 64" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="32,6 39.4,23.2 58,24.8 43.8,37.1 48.1,55.4 32,45.6 15.9,55.4 20.2,37.1 6,24.8 24.6,23.2" fill="#FFDE00" />
+            </svg>
           </div>
-          <div>
-            <h2 id="authGateTitle" class="text-base font-extrabold tracking-tight">Đăng nhập hệ thống cá nhân</h2>
-            <p id="authGateSub" class="text-xs text-white/90">Bảo mật quyền quản trị và đồng bộ dữ liệu đa thiết bị</p>
+          <div class="min-w-0">
+            <div class="text-[11px] font-bold tracking-wide text-yellow-200">TVH planner</div>
+            <h2 id="authGateTitle" class="text-base font-extrabold tracking-tight">Đăng nhập TVH planner</h2>
+            <p id="authGateSub" class="text-xs text-white/90">Đồng bộ dữ liệu cá nhân bảo mật trên mọi thiết bị</p>
           </div>
         </div>
       </div>
@@ -326,11 +376,13 @@
       <!-- Sidebar Brand & Collapse Button -->
       <div class="px-4 py-3.5 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#6F42C1] via-[#007BFF] to-[#00CCCC] text-white flex items-center justify-center shadow-sm shrink-0">
-            <i data-lucide="sparkles" class="w-4 h-4"></i>
+<div class="w-9 h-9 rounded-xl bg-[#DA251D] flex items-center justify-center shadow-sm shrink-0 border border-yellow-300/40" aria-label="Logo TVH planner">
+            <svg viewBox="0 0 64 64" class="w-5 h-5" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="32,6 39.4,23.2 58,24.8 43.8,37.1 48.1,55.4 32,45.6 15.9,55.4 20.2,37.1 6,24.8 24.6,23.2" fill="#FFDE00" />
+            </svg>
           </div>
           <div class="min-w-0">
-            <div id="sidebarBrandShort" class="text-xs font-extrabold text-slate-900 dark:text-white truncate">Azia Personal OS</div>
+            <div id="sidebarBrandShort" class="text-sm font-extrabold text-slate-900 dark:text-white truncate">TVH planner</div>
             <div id="sidebarRolePill" class="text-[10px] font-semibold text-[#6F42C1] dark:text-purple-300 truncate">Quản trị viên</div>
           </div>
         </div>
@@ -410,10 +462,15 @@
             <button id="btnToggleSidebar" title="Ẩn hoặc hiện thanh công cụ bên trái" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer shrink-0">
               <i data-lucide="panel-left" class="w-4 h-4"></i>
             </button>
-            <div class="min-w-0">
-              <div class="flex flex-wrap items-center gap-2">
-                <h1 id="appBrandTitle" class="text-sm sm:text-base lg:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white truncate">
-                  Hệ thống quản lý công việc và học tập - Hoàng
+            <div class="w-8 h-8 rounded-lg bg-[#DA251D] flex items-center justify-center shadow-xs shrink-0 border border-yellow-300/40" aria-label="Logo TVH planner">
+              <svg viewBox="0 0 64 64" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="32,6 39.4,23.2 58,24.8 43.8,37.1 48.1,55.4 32,45.6 15.9,55.4 20.2,37.1 6,24.8 24.6,23.2" fill="#FFDE00" />
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <h1 id="appBrandTitle" class="text-sm sm:text-base lg:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white break-words">
+                  TVH planner
                 </h1>
                 <span id="headerAdminBadge" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-purple-50 text-[#6F42C1] dark:bg-purple-950/60 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800">
                   Admin
@@ -1059,7 +1116,7 @@
               <i data-lucide="plus" class="w-3.5 h-3.5"></i> Viết mới
             </button>
           </div>
-          <div class="grid grid-cols-4 gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-[11px] font-semibold">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-[11px] font-semibold">
             <button data-jfilter="all" class="jfilter-btn py-1.5 rounded-lg bg-white dark:bg-slate-700 text-[#6F42C1] dark:text-purple-300 shadow-xs cursor-pointer">Tất cả</button>
             <button data-jfilter="note" class="jfilter-btn py-1.5 rounded-lg text-slate-600 dark:text-slate-300 cursor-pointer">Ghi chú</button>
             <button data-jfilter="diary" class="jfilter-btn py-1.5 rounded-lg text-slate-600 dark:text-slate-300 cursor-pointer">Nhật ký</button>
@@ -1398,82 +1455,129 @@
 
     <!-- ==================== TAB 10: QUẢN TRỊ ADMIN, PHÂN QUYỀN, ĐỒNG BỘ & TÍCH HỢP IPHONE/LỊCH ==================== -->
     <section id="panel-settings" class="tab-panel hidden space-y-5">
-      <!-- ADMIN CONTROL CENTER: ACCOUNTS, RBAC PERMISSIONS & MULTI-DEVICE CLOUD SYNC -->
+      <!-- SINGLE ACCOUNT & AUTOMATIC MULTI-DEVICE CLOUD SYNC HUB -->
       <div id="adminControlSection" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Account & RBAC Manager -->
-        <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <i data-lucide="shield-check" class="w-4 h-4 text-[#6F42C1]"></i> Quản trị tài khoản và phân quyền (Admin)
-              </h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Tạo tài khoản cộng tác viên, cấp quyền từng phân hệ và kiểm soát toàn bộ hoạt động</p>
+        <!-- Left: Single Owner Account + Auto Cloud Sync Setup -->
+        <div class="lg:col-span-7 space-y-4">
+          <!-- Single Owner Account Card -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <i data-lucide="shield-check" class="w-4 h-4 text-[#6F42C1]"></i> Tài khoản duy nhất của bạn (Admin)
+                </h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Hệ thống chỉ dùng 1 tài khoản duy nhất thuộc quyền sở hữu của bạn trên mọi thiết bị</p>
+              </div>
+              <span id="singleSyncBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800">
+                Đang lưu cục bộ
+              </span>
             </div>
-            <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800 cursor-pointer">
-              <input id="toggleGlobalReadOnly" type="checkbox" class="rounded accent-[#6F42C1]" />
-              <span>Khóa chỉ đọc với thành viên</span>
-            </label>
+
+            <form id="singleAccountProfileForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Tên hiển thị</label>
+                <input id="singleAccName" type="text" required class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Email hoặc tên đăng nhập</label>
+                <input id="singleAccUsername" type="text" required class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Mật khẩu mới (để trống nếu giữ nguyên)</label>
+                <input id="singleAccNewPass" type="password" minlength="6" autocomplete="new-password" placeholder="Tối thiểu 6 ký tự..." class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Nhập lại mật khẩu mới</label>
+                <input id="singleAccNewPass2" type="password" minlength="6" autocomplete="new-password" placeholder="Xác nhận mật khẩu..." class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+              </div>
+              <div class="sm:col-span-2 flex justify-end">
+                <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6F42C1] hover:bg-[#59339D] text-white text-xs sm:text-sm font-semibold cursor-pointer">
+                  <i data-lucide="save" class="w-4 h-4"></i> Cập nhật tài khoản
+                </button>
+              </div>
+            </form>
           </div>
 
-          <!-- Add New User Form -->
-          <form id="adminAddUserForm" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-            <input id="newUserName" type="text" required placeholder="Tên hiển thị" class="sm:col-span-3 px-2.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
-            <input id="newUserLogin" type="text" required placeholder="Email / tên đăng nhập" class="sm:col-span-3 px-2.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
-            <input id="newUserPass" type="password" required minlength="6" placeholder="Mật khẩu (>=6 ký tự)" class="sm:col-span-3 px-2.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
-            <select id="newUserRole" class="sm:col-span-3 px-2.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
-              <option value="editor">Biên tập viên</option>
-              <option value="member">Cộng tác viên</option>
-              <option value="viewer">Chỉ xem</option>
-              <option value="admin">Quản trị viên (Admin)</option>
-            </select>
-            <div class="sm:col-span-12 flex justify-end">
-              <button type="submit" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#6F42C1] hover:bg-[#59339D] text-white text-xs font-semibold cursor-pointer">
-                <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> Cấp tài khoản mới
-              </button>
-            </div>
-          </form>
-
-          <!-- User List & Granular Module Matrix -->
-          <div id="adminUserList" class="space-y-3"></div>
-        </div>
-
-        <!-- Multi-Device Cloud Sync (Đăng nhập ở mọi nơi) + Audit Log -->
-        <div class="lg:col-span-5 space-y-4">
-          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3">
-            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <i data-lucide="cloud" class="w-4 h-4 text-[#007BFF]"></i> Đồng bộ đám mây (Đăng nhập mọi nơi)
-            </h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
-              Kết nối GitHub Gist riêng tư để đồng bộ toàn bộ tài khoản, phân quyền, công việc, lịch ngày và nhật ký giữa máy tính và iPhone.
-            </p>
-            <div class="space-y-2.5">
+          <!-- Automatic Multi-Device Cloud Sync Card -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">GitHub Personal Access Token (quyền gist)</label>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <i data-lucide="cloud" class="w-4 h-4 text-[#007BFF]"></i> Đồng bộ đám mây tự động mọi thiết bị
+                </h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Kết nối 1 lần duy nhất - tự động tải dữ liệu mới khi mở web và tự động lưu lên đám mây sau mỗi thay đổi</p>
+              </div>
+            </div>
+
+            <!-- Cloud Provider Selector -->
+            <div class="grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs font-semibold">
+              <button type="button" data-cloud-provider="gist" class="cloud-prov-btn py-1.5 rounded-lg bg-white dark:bg-slate-700 text-[#007BFF] dark:text-sky-300 shadow-xs cursor-pointer">GitHub Gist riêng tư (Miễn phí)</button>
+              <button type="button" data-cloud-provider="firebase" class="cloud-prov-btn py-1.5 rounded-lg text-slate-600 dark:text-slate-300 cursor-pointer">Firebase Realtime DB</button>
+            </div>
+
+            <!-- GitHub Gist Config -->
+            <div id="cloudGistFields" class="space-y-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">GitHub Personal Access Token (chỉ cần tick quyền gist)</label>
                 <input id="syncGithubToken" type="password" placeholder="ghp_... hoặc github_pat_..." class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Gist ID (để trống để hệ thống tự tạo Gist riêng tư)</label>
-                <input id="syncGistId" type="text" placeholder="Tự động điền sau lần đẩy đầu tiên..." class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+                <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Gist ID (để trống - hệ thống tự tạo Gist riêng tư ở lần lưu đầu tiên)</label>
+                <input id="syncGistId" type="text" placeholder="Tự động điền sau khi kết nối..." class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
               </div>
-              <label class="inline-flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
-                <input id="syncAutoToggle" type="checkbox" class="rounded accent-[#007BFF]" />
-                <span>Tự động đồng bộ nền sau mỗi thay đổi quan trọng</span>
-              </label>
+              <p class="text-[11px] text-slate-500 leading-relaxed">
+                Lấy Token miễn phí trong 30 giây: vào <strong>GitHub -> Settings -> Developer settings -> Personal access tokens -> Tokens (classic) -> Generate new token</strong>, tick duy nhất ô <strong>gist</strong> rồi dán vào trên.
+              </p>
             </div>
-            <div class="grid grid-cols-2 gap-2 pt-1">
-              <button id="btnCloudPush" class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#007BFF] hover:bg-[#0062CC] text-white text-xs font-semibold cursor-pointer">
-                <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i> Đẩy lên đám mây
-              </button>
-              <button id="btnCloudPull" class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#17A2B8] hover:bg-[#138496] text-white text-xs font-semibold cursor-pointer">
-                <i data-lucide="cloud-download" class="w-3.5 h-3.5"></i> Tải từ đám mây
-              </button>
-            </div>
-            <button id="btnCopySyncCode" class="w-full py-2 px-3 rounded-xl bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/60 text-[#6F42C1] dark:text-purple-300 text-xs font-semibold cursor-pointer">
-              Sao chép mã đồng bộ nhanh để đăng nhập trên thiết bị khác
-            </button>
-            <div id="cloudSyncMeta" class="text-[11px] text-slate-500">Chưa cấu hình đồng bộ đám mây.</div>
-          </div>
 
+            <!-- Firebase Realtime DB Config -->
+            <div id="cloudFirebaseFields" class="hidden space-y-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Đường dẫn Firebase Realtime Database URL</label>
+                <input id="syncFirebaseUrl" type="url" placeholder="https://ten-du-an-default-rtdb.asia-southeast1.firebasedatabase.app" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Mã bảo mật / Database Secret (nếu có)</label>
+                <input id="syncFirebaseSecret" type="password" placeholder="Để trống nếu dùng quy tắc truy cập theo nhánh bí mật" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+              </div>
+            </div>
+
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
+              <input id="syncAutoToggle" type="checkbox" checked class="rounded accent-[#007BFF]" />
+              <span>Bật tự động đồng bộ 2 chiều (tự tải khi mở trang và tự lưu sau 1,5 giây)</span>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+              <button id="btnCloudPush" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#007BFF] hover:bg-[#0062CC] text-white text-xs font-bold cursor-pointer">
+                <i data-lucide="cloud-upload" class="w-4 h-4"></i> Kết nối và đẩy lên đám mây ngay
+              </button>
+              <button id="btnCloudPull" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#17A2B8] hover:bg-[#138496] text-white text-xs font-bold cursor-pointer">
+                <i data-lucide="cloud-download" class="w-4 h-4"></i> Kéo dữ liệu mới nhất về máy này
+              </button>
+            </div>
+
+            <!-- 1-Click Magic Sync Link for iPhone / Other PC -->
+            <div class="p-3 rounded-xl bg-purple-50/70 dark:bg-purple-950/40 border border-purple-200/70 dark:border-purple-800 space-y-2">
+              <div class="text-xs font-bold text-[#6F42C1] dark:text-purple-300">Mở nhanh trên iPhone hoặc máy tính khác (không cần nhập lại Token)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button id="btnCopyMagicLink" class="py-2 px-3 rounded-xl bg-[#6F42C1] hover:bg-[#59339D] text-white text-xs font-semibold cursor-pointer">
+                  Sao chép đường dẫn mở trên máy khác
+                </button>
+                <button id="btnCopySyncCode" class="py-2 px-3 rounded-xl bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-800 text-[#6F42C1] dark:text-purple-300 text-xs font-semibold cursor-pointer">
+                  Sao chép mã đồng bộ nhanh
+                </button>
+              </div>
+              <p class="text-[11px] text-slate-600 dark:text-slate-400">
+                Gửi đường dẫn này qua Zalo / Tin nhắn sang iPhone và mở lên: web sẽ tự động kết nối đám mây, tải toàn bộ dữ liệu và chỉ yêu cầu mật khẩu tài khoản của bạn.
+              </p>
+            </div>
+
+            <div id="cloudSyncMeta" class="text-[11px] font-medium text-slate-500">Chưa cấu hình đồng bộ đám mây - hiện đang lưu cục bộ trên trình duyệt này.</div>
+          </div>
+        </div>
+
+        <!-- Right: iPhone Integration & Audit Log -->
+        <div class="lg:col-span-5 space-y-4">
           <!-- iPhone Reminders & Calendar Integration Hub -->
           <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3">
             <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -1613,7 +1717,7 @@
             <select id="mTaskAssignee" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></select>
           </div>
         </div>
-        <div class="grid grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Trạng thái</label>
             <select id="mTaskStatus" class="w-full px-2.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></select>
@@ -1778,7 +1882,7 @@
         return {
           activeTab: 'dashboard',
           darkMode: false,
-          brandTitle: 'Hệ thống quản lý công việc và học tập - Hoàng',
+          brandTitle: 'TVH planner',
           ownerName: 'Hoàng',
           categories: ['Công việc', 'Học tập', 'Dự án', 'Cá nhân', 'Tài chính', 'Sức khỏe', 'Gia đình'],
           assignees: ['Bản thân', 'Nhóm dự án', 'Quản lý', 'Đối tác', 'Cộng tác viên'],
@@ -3620,6 +3724,7 @@
 
       function addAuditLog(actionText) {
         ensureUpgradeState();
+      ensureDefaultAdminAccount();
         const who = currentUser ? `${currentUser.name} (${currentUser.role})` : 'Hệ thống';
         const now = new Date();
         const ts = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
@@ -4183,66 +4288,7 @@
       }
 
       // ---------- ADMIN PANEL RENDERING ----------
-      function renderAdminPanel() {
-        ensureUpgradeState();
-        const ro = document.getElementById('toggleGlobalReadOnly');
-        if (ro) ro.checked = !!state.auth.globalReadOnly;
-
-        const scInp = document.getElementById('settingShortcutName');
-        if (scInp) scInp.value = state.integrations.shortcutName || 'ThemLoiNhacHoang';
-
-        const tk = document.getElementById('syncGithubToken');
-        const gi = document.getElementById('syncGistId');
-        const au = document.getElementById('syncAutoToggle');
-        const cm = document.getElementById('cloudSyncMeta');
-        if (tk) tk.value = state.cloudSync.token || '';
-        if (gi) gi.value = state.cloudSync.gistId || '';
-        if (au) au.checked = !!state.cloudSync.autoSync;
-        if (cm) cm.textContent = state.cloudSync.lastSync ? `Lần đồng bộ gần nhất: ${state.cloudSync.lastSync}` : 'Chưa cấu hình đồng bộ đám mây.';
-
-        const userList = document.getElementById('adminUserList');
-        if (userList) {
-          userList.innerHTML = state.auth.users.map(u => {
-            const isSelf = currentUser && u.id === currentUser.id;
-            return `
-              <div class="p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 space-y-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <span class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">${esc(u.name)}</span>
-                    <span class="text-[11px] text-slate-500 ml-1.5">(${esc(u.username)})</span>
-                    <span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold ${u.role === 'admin' ? 'bg-purple-100 text-[#6F42C1]' : 'bg-sky-100 text-[#007BFF]'}">${esc(u.role)}</span>
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    ${!isSelf ? `
-                      <button type="button" data-action="toggle-user-active" data-uid="${u.id}" class="px-2 py-1 rounded-lg text-[11px] font-semibold ${u.active !== false ? 'bg-amber-50 text-amber-700' : 'bg-teal-50 text-[#17A2B8]'} cursor-pointer">${u.active !== false ? 'Khóa' : 'Mở khóa'}</button>
-                      <button type="button" data-action="delete-user" data-uid="${u.id}" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-rose-50 text-rose-600 cursor-pointer">Xóa</button>
-                    ` : '<span class="text-[11px] text-[#17A2B8] font-semibold">Đang đăng nhập</span>'}
-                  </div>
-                </div>
-                ${u.role !== 'admin' ? `
-                  <div class="flex flex-wrap gap-1.5 pt-1 border-t border-slate-200/70 dark:border-slate-700">
-                    ${ALL_TABS.filter(tb => tb.id !== 'settings').map(tb => {
-                      const has = !u.tabs || u.tabs.includes(tb.id);
-                      return `<label class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[10px] cursor-pointer"><input type="checkbox" data-action="toggle-user-tab" data-uid="${u.id}" data-tid="${tb.id}" ${has ? 'checked' : ''} class="accent-[#6F42C1]" />${esc(tb.label.slice(3))}</label>`;
-                    }).join('')}
-                  </div>
-                ` : '<div class="text-[11px] text-slate-500">Toàn quyền điều khiển mọi phân hệ và phân quyền thành viên.</div>'}
-              </div>
-            `;
-          }).join('');
-        }
-
-        const logEl = document.getElementById('adminAuditLog');
-        if (logEl) {
-          const logs = state.auth.auditLog || [];
-          logEl.innerHTML = logs.length ? logs.map(l => `
-            <div class="flex items-start justify-between gap-2 py-1 border-b border-slate-100 dark:border-slate-800 last:border-0">
-              <span class="text-slate-700 dark:text-slate-300"><strong>${esc(l.who)}:</strong> ${esc(l.action)}</span>
-              <span class="text-[10px] text-slate-400 shrink-0">${esc(l.ts)}</span>
-            </div>
-          `).join('') : '<div class="text-slate-400 italic">Chưa có hoạt động nào.</div>';
-        }
-      }
+      function renderAdminPanel() {}
 
       // ---------- GITHUB GIST CLOUD SYNC ----------
       async function cloudPush(silent) {
@@ -4487,10 +4533,10 @@
           const raw = document.getElementById('restoreSyncCode').value.trim();
           const errEl = document.getElementById('authRestoreErr');
           try {
-            const cfg = JSON.parse(atob(raw));
-            if (!cfg.token || !cfg.gistId) throw new Error('Invalid');
+            const cfg = JSON.parse(decodeURIComponent(escape(atob(raw))));
+            if (!cfg.token && !cfg.firebaseUrl) throw new Error('Invalid');
             errEl.classList.add('hidden');
-            const ok = await cloudPull(cfg.token, cfg.gistId);
+            const ok = await pullFromCloudUnified(cfg, false);
             if (ok) openAuthGate();
           } catch (e) {
             errEl.textContent = 'Mã đồng bộ không hợp lệ. Vui lòng sao chép lại từ thiết bị cũ.';
@@ -4722,51 +4768,10 @@
           });
         });
 
-        // Admin RBAC events
-        document.getElementById('adminAddUserForm').addEventListener('submit', async e => {
-          e.preventDefault();
-          if (!isAdminUser()) return;
-          const name = document.getElementById('newUserName').value.trim();
-          const username = document.getElementById('newUserLogin').value.trim();
-          const pass = document.getElementById('newUserPass').value;
-          const role = document.getElementById('newUserRole').value;
-          if (state.auth.users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
-            toast('Tên đăng nhập này đã tồn tại!', 'error');
-            return;
-          }
-          const passHash = await hashSecret(pass);
-          state.auth.users.push({
-            id: 'usr-' + Date.now(),
-            name, username, passHash, role, active: true,
-            tabs: role === 'admin' ? ALL_TABS.map(t => t.id) : ['dashboard', 'tasks', 'kanban', 'eisenhower', 'calendar', 'daily'],
-            perms: { edit: role !== 'viewer', delete: role === 'admin', export: true }
-          });
-          addAuditLog(`Cấp tài khoản mới: ${name} (${role})`);
-          saveState();
-          e.target.reset();
-          renderAdminPanel();
-          toast(`Đã tạo tài khoản ${name} thành công!`, 'success');
-        });
-
-        document.getElementById('toggleGlobalReadOnly').addEventListener('change', e => {
-          state.auth.globalReadOnly = e.target.checked;
-          addAuditLog(e.target.checked ? 'Bật chế độ khóa chỉ đọc cho thành viên' : 'Tắt chế độ khóa chỉ đọc');
-          saveState();
-          renderAdminPanel();
-        });
-
+        // Cloud Sync buttons
         document.getElementById('btnCloudPush').addEventListener('click', () => cloudPush(false));
         document.getElementById('btnCloudPull').addEventListener('click', () => cloudPull());
-        document.getElementById('btnCopySyncCode').addEventListener('click', async () => {
-          const token = (document.getElementById('syncGithubToken').value || state.cloudSync.token || '').trim();
-          const gistId = (document.getElementById('syncGistId').value || state.cloudSync.gistId || '').trim();
-          if (!token || !gistId) { toast('Hãy Đẩy lên đám mây ít nhất 1 lần để có Gist ID trước!', 'error'); return; }
-          const code = btoa(JSON.stringify({ token, gistId }));
-          try {
-            await navigator.clipboard.writeText(code);
-            toast('Đã sao chép mã đồng bộ nhanh - dán trên iPhone hoặc máy khác để đăng nhập!', 'success');
-          } catch (e) { toast('Không thể truy cập bộ nhớ tạm.', 'error'); }
-        });
+
 
         // iPhone & Calendar Integration buttons
         document.getElementById('btnExportAppleReminders').addEventListener('click', exportAppleRemindersVtodoIcs);
@@ -5466,6 +5471,502 @@
         if (state.activeTab === 'finance') renderFinanceCharts();
       };
 
+
+      // =========================================================================
+      // SINGLE-ACCOUNT MODE & AUTOMATIC 2-WAY MULTI-DEVICE CLOUD SYNC ENGINE
+      // =========================================================================
+      let autoSyncTimer = null;
+      let isCloudSyncing = false;
+
+      function enforceSingleAccount() {
+        ensureUpgradeState();
+        if (state.auth.users.length > 1) {
+          const primary = state.auth.users.find(u => u.role === 'admin') || state.auth.users[0];
+          primary.role = 'admin';
+          primary.active = true;
+          primary.tabs = ALL_TABS.map(t => t.id);
+          state.auth.users = [primary];
+        } else if (state.auth.users.length === 1) {
+          state.auth.users[0].role = 'admin';
+          state.auth.users[0].active = true;
+          state.auth.users[0].tabs = ALL_TABS.map(t => t.id);
+        }
+        state.auth.globalReadOnly = false;
+        if (!state.cloudSync.provider) state.cloudSync.provider = 'gist';
+        if (typeof state.cloudSync.autoSync !== 'boolean') state.cloudSync.autoSync = true;
+      }
+
+      function isCloudConfigured() {
+        ensureUpgradeState();
+        if (state.cloudSync.provider === 'firebase') {
+          return Boolean((state.cloudSync.firebaseUrl || '').trim());
+        }
+        return Boolean((state.cloudSync.token || '').trim());
+      }
+
+      function updateSyncIndicators(customText, isSynced) {
+        const ss = document.getElementById('sidebarSyncStatus');
+        const sb = document.getElementById('singleSyncBadge');
+        const cm = document.getElementById('cloudSyncMeta');
+        const configured = isCloudConfigured();
+        if (customText) {
+          if (ss) ss.textContent = customText;
+          if (cm) cm.textContent = customText;
+        } else if (configured && state.cloudSync.lastSync) {
+          if (ss) ss.textContent = `Đám mây: ${state.cloudSync.lastSync}`;
+          if (cm) cm.textContent = `Đã kết nối đồng bộ tự động (${state.cloudSync.provider === 'firebase' ? 'Firebase' : 'GitHub Gist'}) - Cập nhật lúc ${state.cloudSync.lastSync}`;
+        } else {
+          if (ss) ss.textContent = 'Đang lưu cục bộ';
+          if (cm) cm.textContent = 'Chưa cấu hình đồng bộ đám mây - hiện đang lưu cục bộ trên trình duyệt này.';
+        }
+        if (sb) {
+          if (configured || isSynced) {
+            sb.textContent = 'Đồng bộ đám mây tự động';
+            sb.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-50 text-[#17A2B8] dark:bg-teal-950/60 dark:text-cyan-300 border border-teal-200/80 dark:border-teal-800';
+          } else {
+            sb.textContent = 'Đang lưu cục bộ';
+            sb.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800';
+          }
+        }
+      }
+
+      function buildCloudPayload() {
+        const copy = JSON.parse(JSON.stringify(state));
+        copy.updatedAt = Date.now();
+        // Do not upload sensitive token inside the remote payload itself
+        if (copy.cloudSync) {
+          copy.cloudSync = { provider: copy.cloudSync.provider, autoSync: copy.cloudSync.autoSync, lastSync: copy.cloudSync.lastSync };
+        }
+        return copy;
+      }
+
+      async function pushToCloudUnified(silent) {
+        enforceSingleAccount();
+        const prov = state.cloudSync.provider || 'gist';
+        if (prov === 'firebase') {
+          const baseUrl = (document.getElementById('syncFirebaseUrl')?.value || state.cloudSync.firebaseUrl || '').trim().replace(/\/+$/, '');
+          const secret = (document.getElementById('syncFirebaseSecret')?.value || state.cloudSync.firebaseSecret || '').trim();
+          if (!baseUrl) {
+            if (!silent) toast('Vui lòng nhập đường dẫn Firebase Realtime Database URL!', 'error');
+            return false;
+          }
+          state.cloudSync.firebaseUrl = baseUrl;
+          state.cloudSync.firebaseSecret = secret;
+          isCloudSyncing = true;
+          updateSyncIndicators('Đang đồng bộ lên Firebase...', true);
+          try {
+            const url = `${baseUrl}/hoang_personal_os.json${secret ? '?auth=' + encodeURIComponent(secret) : ''}`;
+            const res = await fetch(url, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(buildCloudPayload())
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const now = new Date();
+            state.cloudSync.lastSync = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} ${formatVi(TODAY_STR)}`;
+            state.updatedAt = Date.now();
+            _rawSaveState();
+            updateSyncIndicators(null, true);
+            if (!silent) toast('Đã đồng bộ toàn bộ dữ liệu lên Firebase thành công!', 'success');
+            return true;
+          } catch (err) {
+            updateSyncIndicators('Lỗi đồng bộ Firebase - đã lưu cục bộ', false);
+            if (!silent) toast('Không thể ghi lên Firebase. Kiểm tra lại URL và Rules!', 'error');
+            return false;
+          } finally {
+            isCloudSyncing = false;
+          }
+        } else {
+          // GitHub Gist Private Sync
+          const token = (document.getElementById('syncGithubToken')?.value || state.cloudSync.token || '').trim();
+          const gistId = (document.getElementById('syncGistId')?.value || state.cloudSync.gistId || '').trim();
+          if (!token) {
+            if (!silent) toast('Vui lòng nhập GitHub Personal Access Token (quyền gist)!', 'error');
+            return false;
+          }
+          state.cloudSync.token = token;
+          state.cloudSync.gistId = gistId;
+          isCloudSyncing = true;
+          updateSyncIndicators('Đang đồng bộ đám mây...', true);
+          try {
+            const bodyObj = {
+              description: 'Hoang Personal OS - Single Account Auto Cloud Sync',
+              public: false,
+              files: { 'hoang_personal_os_state.json': { content: JSON.stringify(buildCloudPayload()) } }
+            };
+            const url = gistId ? `https://api.github.com/gists/${gistId}` : 'https://api.github.com/gists';
+            const res = await fetch(url, {
+              method: gistId ? 'PATCH' : 'POST',
+              headers: { 'Authorization': `token ${token}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
+              body: JSON.stringify(bodyObj)
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+            state.cloudSync.gistId = data.id;
+            const gi = document.getElementById('syncGistId');
+            if (gi) gi.value = data.id;
+            const now = new Date();
+            state.cloudSync.lastSync = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} ${formatVi(TODAY_STR)}`;
+            state.updatedAt = Date.now();
+            _rawSaveState();
+            updateSyncIndicators(null, true);
+            if (!silent) toast('Đã bật đồng bộ đám mây tự động thành công!', 'success');
+            return true;
+          } catch (err) {
+            updateSyncIndicators('Lỗi kết nối GitHub Gist - đã lưu cục bộ', false);
+            if (!silent) toast('Kết nối GitHub Gist thất bại. Hãy kiểm tra Token có tick quyền gist!', 'error');
+            return false;
+          } finally {
+            isCloudSyncing = false;
+          }
+        }
+      }
+
+      async function pullFromCloudUnified(overrideCfg, silent) {
+        enforceSingleAccount();
+        const cfg = overrideCfg || state.cloudSync;
+        const prov = cfg.provider || 'gist';
+        let remoteState = null;
+        try {
+          if (prov === 'firebase') {
+            const baseUrl = (cfg.firebaseUrl || document.getElementById('syncFirebaseUrl')?.value || '').trim().replace(/\/+$/, '');
+            const secret = (cfg.firebaseSecret || document.getElementById('syncFirebaseSecret')?.value || '').trim();
+            if (!baseUrl) { if (!silent) toast('Thiếu Firebase URL!', 'error'); return false; }
+            const url = `${baseUrl}/hoang_personal_os.json${secret ? '?auth=' + encodeURIComponent(secret) : ''}`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            remoteState = await res.json();
+            if (!remoteState) throw new Error('Empty');
+            state.cloudSync.provider = 'firebase';
+            state.cloudSync.firebaseUrl = baseUrl;
+            state.cloudSync.firebaseSecret = secret;
+          } else {
+            const token = (cfg.token || document.getElementById('syncGithubToken')?.value || '').trim();
+            const gistId = (cfg.gistId || document.getElementById('syncGistId')?.value || '').trim();
+            if (!token || !gistId) { if (!silent) toast('Cần đủ GitHub Token và Gist ID!', 'error'); return false; }
+            const res = await fetch(`https://api.github.com/gists/${gistId}`, {
+              headers: { 'Authorization': `token ${token}`, 'Accept': 'application/vnd.github+json' }
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+            const fileObj = data.files && data.files['hoang_personal_os_state.json'];
+            if (!fileObj || !fileObj.content) throw new Error('Empty gist');
+            remoteState = JSON.parse(fileObj.content);
+            state.cloudSync.provider = 'gist';
+            state.cloudSync.token = token;
+            state.cloudSync.gistId = gistId;
+          }
+          // Preserve local credentials while applying newer remote workspace data
+          const localCloud = Object.assign({}, state.cloudSync);
+          if (!silent || !state.updatedAt || (remoteState.updatedAt && remoteState.updatedAt > state.updatedAt)) {
+            Object.assign(state, remoteState);
+            state.cloudSync = Object.assign(localCloud, { autoSync: true });
+            const now = new Date();
+            state.cloudSync.lastSync = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} ${formatVi(TODAY_STR)}`;
+            enforceSingleAccount();
+            _rawSaveState();
+            renderAll();
+            updateSyncIndicators(null, true);
+            if (!silent) toast('Đã đồng bộ dữ liệu mới nhất từ đám mây về thiết bị này!', 'success');
+          }
+          return true;
+        } catch (err) {
+          if (!silent) toast('Không thể tải dữ liệu từ đám mây. Kiểm tra lại cấu hình kết nối!', 'error');
+          return false;
+        }
+      }
+
+      // Wrap saveState so every local edit automatically schedules a silent cloud push when configured
+      const _rawSaveState = saveState;
+      saveState = function() {
+        state.updatedAt = Date.now();
+        _rawSaveState();
+        if (state.cloudSync && state.cloudSync.autoSync !== false && isCloudConfigured() && !isCloudSyncing) {
+          clearTimeout(autoSyncTimer);
+          autoSyncTimer = setTimeout(() => { pushToCloudUnified(true); }, 1500);
+        }
+      };
+
+      // Override cloudPush & cloudPull to use unified engine
+      cloudPush = pushToCloudUnified;
+      cloudPull = (tok, gid) => pullFromCloudUnified(tok && gid ? { provider: 'gist', token: tok, gistId: gid } : null, false);
+
+      // Override renderAdminPanel for Single Account UI
+      renderAdminPanel = function() {
+        enforceSingleAccount();
+        const u = state.auth.users[0];
+        const nInp = document.getElementById('singleAccName');
+        const uInp = document.getElementById('singleAccUsername');
+        if (nInp) nInp.value = u ? u.name : (state.ownerName || 'Hoàng');
+        if (uInp) uInp.value = u ? u.username : '';
+
+        const scInp = document.getElementById('settingShortcutName');
+        if (scInp) scInp.value = state.integrations.shortcutName || 'ThemLoiNhacHoang';
+
+        const prov = state.cloudSync.provider || 'gist';
+        document.querySelectorAll('.cloud-prov-btn').forEach(b => {
+          const act = b.dataset.cloudProvider === prov;
+          b.className = act
+            ? 'cloud-prov-btn py-1.5 rounded-lg bg-white dark:bg-slate-700 text-[#007BFF] dark:text-sky-300 shadow-xs cursor-pointer'
+            : 'cloud-prov-btn py-1.5 rounded-lg text-slate-600 dark:text-slate-300 cursor-pointer';
+        });
+        document.getElementById('cloudGistFields')?.classList.toggle('hidden', prov !== 'gist');
+        document.getElementById('cloudFirebaseFields')?.classList.toggle('hidden', prov !== 'firebase');
+
+        const tk = document.getElementById('syncGithubToken');
+        const gi = document.getElementById('syncGistId');
+        const fu = document.getElementById('syncFirebaseUrl');
+        const fs = document.getElementById('syncFirebaseSecret');
+        const au = document.getElementById('syncAutoToggle');
+        if (tk) tk.value = state.cloudSync.token || '';
+        if (gi) gi.value = state.cloudSync.gistId || '';
+        if (fu) fu.value = state.cloudSync.firebaseUrl || '';
+        if (fs) fs.value = state.cloudSync.firebaseSecret || '';
+        if (au) au.checked = state.cloudSync.autoSync !== false;
+
+        updateSyncIndicators();
+
+        const logEl = document.getElementById('adminAuditLog');
+        if (logEl) {
+          const logs = state.auth.auditLog || [];
+          logEl.innerHTML = logs.length ? logs.map(l => `
+            <div class="flex items-start justify-between gap-2 py-1 border-b border-slate-100 dark:border-slate-800 last:border-0">
+              <span class="text-slate-700 dark:text-slate-300"><strong>${esc(l.who)}:</strong> ${esc(l.action)}</span>
+              <span class="text-[10px] text-slate-400 shrink-0">${esc(l.ts)}</span>
+            </div>
+          `).join('') : '<div class="text-slate-400 italic">Chưa có hoạt động nào.</div>';
+        }
+      };
+
+      function getPortableSyncConfig() {
+        const prov = state.cloudSync.provider || 'gist';
+        if (prov === 'firebase') {
+          const firebaseUrl = (document.getElementById('syncFirebaseUrl')?.value || state.cloudSync.firebaseUrl || '').trim();
+          const firebaseSecret = (document.getElementById('syncFirebaseSecret')?.value || state.cloudSync.firebaseSecret || '').trim();
+          if (!firebaseUrl) return null;
+          return { provider: 'firebase', firebaseUrl, firebaseSecret };
+        }
+        const token = (document.getElementById('syncGithubToken')?.value || state.cloudSync.token || '').trim();
+        const gistId = (document.getElementById('syncGistId')?.value || state.cloudSync.gistId || '').trim();
+        if (!token || !gistId) return null;
+        return { provider: 'gist', token, gistId };
+      }
+
+      function bindSingleAccountSyncEvents() {
+        // Provider switch
+        document.querySelectorAll('.cloud-prov-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.cloudSync.provider = btn.dataset.cloudProvider;
+            _rawSaveState();
+            renderAdminPanel();
+          });
+        });
+
+        const autoTgl = document.getElementById('syncAutoToggle');
+        if (autoTgl) {
+          autoTgl.addEventListener('change', e => {
+            state.cloudSync.autoSync = e.target.checked;
+            _rawSaveState();
+          });
+        }
+
+        // Single Account Update Form
+        const profForm = document.getElementById('singleAccountProfileForm');
+        if (profForm) {
+          profForm.addEventListener('submit', async e => {
+            e.preventDefault();
+            enforceSingleAccount();
+            const name = document.getElementById('singleAccName').value.trim() || 'Hoàng';
+            const username = document.getElementById('singleAccUsername').value.trim();
+            const p1 = document.getElementById('singleAccNewPass').value;
+            const p2 = document.getElementById('singleAccNewPass2').value;
+            if (!username) { toast('Tên đăng nhập không được để trống!', 'error'); return; }
+            if (p1 || p2) {
+              if (p1.length < 6) { toast('Mật khẩu mới cần tối thiểu 6 ký tự!', 'error'); return; }
+              if (p1 !== p2) { toast('Mật khẩu xác nhận không khớp!', 'error'); return; }
+            }
+            if (state.auth.users.length === 0) {
+              const hash = await hashSecret(p1 || '123456');
+              state.auth.users = [{ id: 'usr-owner', name, username, passHash: hash, role: 'admin', active: true, tabs: ALL_TABS.map(t => t.id), perms: { edit: true, delete: true, export: true } }];
+            } else {
+              state.auth.users[0].name = name;
+              state.auth.users[0].username = username;
+              if (p1) { state.auth.users[0].passHash = await hashSecret(p1); delete state.auth.users[0].altHash; }
+            }
+            currentUser = state.auth.users[0];
+            state.ownerName = name;
+            document.getElementById('singleAccNewPass').value = '';
+            document.getElementById('singleAccNewPass2').value = '';
+            addAuditLog('Cập nhật thông tin tài khoản chủ sở hữu');
+            saveState();
+            renderAll();
+            toast('Đã cập nhật tài khoản duy nhất của bạn!', 'success');
+          });
+        }
+
+        // 1-Click Magic Sync Link for opening on iPhone / another device
+        const btnMagic = document.getElementById('btnCopyMagicLink');
+        if (btnMagic) {
+          btnMagic.addEventListener('click', async () => {
+            const cfg = getPortableSyncConfig();
+            if (!cfg) { toast('Hãy bấm "Kết nối và đẩy lên đám mây ngay" 1 lần trước!', 'error'); return; }
+            const code = btoa(unescape(encodeURIComponent(JSON.stringify(cfg))));
+            const base = window.location.href.split('#')[0];
+            const magicUrl = `${base}#sync=${code}`;
+            try {
+              await navigator.clipboard.writeText(magicUrl);
+              toast('Đã sao chép đường dẫn đồng bộ - gửi sang iPhone hoặc máy khác để mở ngay!', 'success');
+            } catch (e) { toast('Không thể truy cập bộ nhớ tạm.', 'error'); }
+          });
+        }
+
+        // Override Copy Sync Code to support both Gist & Firebase
+        const btnCode = document.getElementById('btnCopySyncCode');
+        if (btnCode) {
+          btnCode.addEventListener('click', async () => {
+            const cfg = getPortableSyncConfig();
+            if (!cfg) { toast('Hãy kết nối và đẩy lên đám mây 1 lần trước!', 'error'); return; }
+            const code = btoa(unescape(encodeURIComponent(JSON.stringify(cfg))));
+            try {
+              await navigator.clipboard.writeText(code);
+              toast('Đã sao chép mã đồng bộ nhanh!', 'success');
+            } catch (e) { toast('Không thể truy cập bộ nhớ tạm.', 'error'); }
+          });
+        }
+
+        // Auto-pull when returning to tab on any device
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && isCloudConfigured() && state.cloudSync.autoSync !== false) {
+            pullFromCloudUnified(null, true);
+          }
+        });
+      }
+
+      // Check URL hash #sync=... on startup for 1-click multi-device onboarding
+      async function bootstrapMagicSyncAndAutoPull() {
+        enforceSingleAccount();
+        const hash = window.location.hash || '';
+        if (hash.startsWith('#sync=')) {
+          try {
+            const encoded = hash.slice(6);
+            const cfg = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+            // Strip hash from address bar immediately for privacy
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+            const ok = await pullFromCloudUnified(cfg, false);
+            if (ok) {
+              currentUser = loadSessionUser();
+              if (!currentUser) openAuthGate();
+              return;
+            }
+          } catch (e) {}
+        }
+        if (isCloudConfigured() && state.cloudSync.autoSync !== false) {
+          await pullFromCloudUnified(null, true);
+        }
+      }
+
+
+      // =========================================================================
+      // PRE-PROVISIONED SINGLE ADMIN ACCOUNT (tvh.admin) + DIRECT LOGIN GATE
+      // =========================================================================
+      const DEFAULT_ADMIN_USERNAME = 'tvh.admin';
+      const DEFAULT_ADMIN_HASHES = ['a9ee2ed3044e586119bae3e89d841019b1ade476cd05db4dfd747c739d3b5284', 'fb_774789c6'];
+
+      function ensureDefaultAdminAccount() {
+        enforceSingleAccount();
+        if (!state.auth.users || state.auth.users.length === 0) {
+          state.auth.users = [{
+            id: 'usr-tvh-admin',
+            name: 'Hoàng',
+            username: DEFAULT_ADMIN_USERNAME,
+            passHash: DEFAULT_ADMIN_HASHES[0],
+            altHash: DEFAULT_ADMIN_HASHES[1],
+            role: 'admin',
+            active: true,
+            tabs: ALL_TABS.map(t => t.id),
+            perms: { edit: true, delete: true, export: true }
+          }];
+        }
+        if (!state.brandTitle || state.brandTitle.includes('Hệ thống quản lý công việc')) {
+          state.brandTitle = 'TVH planner';
+        }
+      }
+
+      // Override openAuthGate to ALWAYS show the clean Login Form directly on open
+      openAuthGate = function() {
+        ensureDefaultAdminAccount();
+        const gate = document.getElementById('authGate');
+        const setupWrap = document.getElementById('authSetupWrap');
+        const loginForm = document.getElementById('authLoginForm');
+        gate.classList.remove('hidden');
+        gate.classList.add('flex');
+        document.getElementById('authGateTitle').textContent = 'Đăng nhập TVH planner';
+        document.getElementById('authGateSub').textContent = 'Nhập thông tin tài khoản để truy cập và đồng bộ dữ liệu';
+        setupWrap.classList.add('hidden');
+        loginForm.classList.remove('hidden');
+        lucide.createIcons();
+      };
+
+      // Replace authLoginForm submit listener cleanly (clone node to avoid duplicate listeners)
+      function bindDirectTvhLogin() {
+        const oldForm = document.getElementById('authLoginForm');
+        if (!oldForm) return;
+        const newForm = oldForm.cloneNode(true);
+        oldForm.parentNode.replaceChild(newForm, oldForm);
+
+        newForm.addEventListener('submit', async e => {
+          e.preventDefault();
+          ensureDefaultAdminAccount();
+          const uname = document.getElementById('loginUsername').value.trim().toLowerCase();
+          const pwd = document.getElementById('loginPassword').value;
+          const rem = document.getElementById('loginRemember').checked;
+          const errEl = document.getElementById('authLoginErr');
+          const hash = await hashSecret(pwd);
+
+          const found = state.auth.users.find(u =>
+            u.username.toLowerCase() === uname &&
+            (u.passHash === hash || (u.altHash && u.altHash === hash))
+          );
+
+          if (!found) {
+            errEl.textContent = 'Sai tên đăng nhập hoặc mật khẩu.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          errEl.classList.add('hidden');
+          currentUser = found;
+          saveSession(found.id, rem);
+          addAuditLog('Đăng nhập TVH planner thành công');
+          _rawSaveState();
+          closeAuthGate();
+          renderAll();
+          toast(`Đăng nhập thành công - Chào mừng ${found.name}!`, 'success');
+
+          // Immediately pull latest unified cloud snapshot if configured
+          if (isCloudConfigured()) {
+            await pullFromCloudUnified(null, true);
+          }
+        });
+
+        // Re-bind sync & JSON import links inside the cloned login form
+        document.getElementById('btnLoginSyncPull')?.addEventListener('click', () => pullFromCloudUnified(null, false));
+        document.getElementById('loginImportJson')?.addEventListener('change', e => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => {
+            try {
+              const parsed = JSON.parse(r.result);
+              Object.assign(state, parsed);
+              ensureDefaultAdminAccount();
+              _rawSaveState();
+              toast('Đã nạp bản sao lưu JSON - hãy đăng nhập để vào hệ thống!', 'success');
+            } catch (err) { toast('Tệp JSON không hợp lệ!', 'error'); }
+          };
+          r.readAsText(f);
+        });
+      }
+
       // ---------- INIT ----------
       ensureUpgradeState();
       applyTheme();
@@ -5473,6 +5974,9 @@
       bindEvents();
       bindUpgradeEvents();
       bindFinanceEvents();
+      bindSingleAccountSyncEvents();
+      bindDirectTvhLogin();
+      bootstrapMagicSyncAndAutoPull();
       updatePomoDisplay();
       currentUser = loadSessionUser();
       if (!currentUser) {
