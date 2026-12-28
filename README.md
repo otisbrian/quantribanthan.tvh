@@ -1,17 +1,20 @@
-# Hệ thống quản lý công việc, học tập, nhật ký và tài chính cá nhân - Hoàng (Azia Personal OS)
+# TVH planner
 
-Ứng dụng web tĩnh (single-file HTML) thiết kế tối ưu co giãn linh hoạt cho cả máy tính và điện thoại (có chế độ Sáng / Tối), sẵn sàng triển khai miễn phí trên GitHub Pages với 11 phân hệ:
+App quản lý công việc, lịch, học tập, ghi chú và tài chính cá nhân. Dữ liệu lưu trên Netlify Blobs, đăng nhập ở máy nào cũng thấy.
 
-- **Thanh công cụ bên trái ẩn/hiện** gọn gàng, tự động thu gọn thành ngăn kéo mượt mà trên điện thoại.
-- **Tài khoản Admin, phân quyền chi tiết (RBAC) và đồng bộ đám mây (GitHub Gist)** để đăng nhập ở mọi thiết bị và kiểm soát toàn bộ hoạt động.
-- **Biểu đồ Donut trực quan** cho Tổng quan, Bảng Kanban, Ma trận Eisenhower và Quản lý tài chính cá nhân.
-- **Quản lý tài chính và thu chi cá nhân** tích hợp hoàn chỉnh: ví tiền, sổ thu - chi - chuyển khoản tự động cập nhật số dư, ngân sách tháng, định kỳ, mục tiêu tiết kiệm, nợ và danh mục đầu tư.
-- **Kế hoạch ngày lưu trữ vĩnh viễn theo ngày**, xem lại lịch sử, sao chép lịch sang ngày khác và lưu mẫu lịch.
-- **Ghi chú, Nhật ký và Blog cá nhân** hỗ trợ Markdown, chế độ đọc bài và xuất `.md`.
-- **Tích hợp Lời nhắc iPhone (Apple Reminders / Apple Shortcuts), Apple Calendar và Google Calendar** kèm chuông nhắc trước 15 phút (`.ics`).
+## Cập nhật lên web
 
-## Cách đưa lên GitHub Pages trong 3 bước
+1. Mở web cũ, vào **Quản trị & đồng bộ**, bấm **Xuất sao lưu JSON**.
+2. Trên GitHub, tạo repo mới (nên chọn **Private**), chọn **Add file > Upload files**, thả đủ 5 tệp rồi bấm **Commit changes**. Các tệp phải nằm ngay ngoài cùng, không để trong thư mục con.
+3. Trong đúng project Netlify đang dùng, vào **Project configuration > Build & deploy > Continuous deployment**, nối sang repo mới. Đừng tạo project mới: địa chỉ web đổi thì dữ liệu đang lưu trong trình duyệt không đi theo.
+4. Đợi Netlify báo **Published**, mở web trên máy có dữ liệu cần giữ, đăng nhập bằng mật khẩu cũ và đặt mật khẩu mới. Làm ngay sau khi deploy.
 
-1. Tạo kho lưu trữ (repository) mới trên GitHub (ví dụ: `personal-workstudy-hub`).
-2. Tải lên 3 tệp trong gói này vào thư mục gốc: `index.html`, `.nojekyll`, `README.md`.
-3. Vào **Settings** -> **Pages** -> **Build and deployment** -> chọn **Deploy from a branch**, nhánh `main`, thư mục `/ (root)` -> nhấn **Save**.
+Kiểm tra: mở `<địa chỉ web>/api/planner?a=ping`, thấy `{"ok":true}` là máy chủ đã chạy.
+
+## Các tệp
+
+- `index.html`: giao diện, gồm biểu tượng và biểu đồ tự vẽ
+- `planner.mjs`: máy chủ đăng nhập và lưu dữ liệu
+- `netlify.toml`, `package.json`: cấu hình để Netlify dựng web
+
+Quên mật khẩu: vào Netlify, mở **Blobs**, kho `tvh-planner`, xóa mục `account`, rồi đăng nhập bằng mật khẩu ban đầu và đặt lại. Dữ liệu nằm ở mục `data`, đừng xóa.

@@ -1,0 +1,10 @@
+[build]
+  command = "mkdir -p dist fn && cp index.html dist/ && cp planner.mjs fn/"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "fn"
+  node_bundler = "esbuild"
